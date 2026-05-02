@@ -1,0 +1,468 @@
+# 平台差异化配置
+# 不同平台的关键词策略、内容特点和规则限制
+
+platforms:
+  # 抖音配置
+  douyin:
+    # 基础设置
+    character_limit: 30          # 标题字数限制
+    attention_span: 3            # 黄金3秒法则
+    content_type: "short_video"  # 内容类型：短视频
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "短尾词"
+          description: "简单直接的关键词"
+          examples: ["护理床", "翻身", "褥疮"]
+
+        - name: "强情绪词"
+          description: "激发情绪反应的词汇"
+          examples: ["累断腰", "太难了", "神器来了", "救星"]
+
+        - name: "动词+结果"
+          description: "行动导向的表达"
+          examples: ["一键翻身", "自动起背", "轻松护理"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "{pain_point}？用这个{solution}轻松搞定！"
+        - "还在{old_way}？现在都用{new_way}了！"
+        - "{problem}太难？试试这个{tool}"
+
+      # 避免使用的关键词
+      avoided_keywords:
+        - "最好"
+        - "第一"
+        - "唯一"
+        - "治愈"
+        - "根治"
+        - "100%有效"
+
+    # 内容规则
+    content_rules:
+      # 禁止的内容类型
+      forbidden_content:
+        - "痛苦画面展示"
+        - "医疗效果承诺"
+        - "绝对化用语"
+        - "非医生穿白大褂"
+
+      # 必须包含的元素
+      required_elements:
+        - "前3秒痛点展示"
+        - "解决方案演示"
+        - "信任背书"
+        - "行动引导"
+
+    # 评论区埋词策略
+    comment_strategy:
+      enabled: true              # 启用埋词
+      auto_reply: true           # 自动回复
+      timing: "immediate"        # 发布后立即执行
+      templates:
+        question: "这种【{keyword}】多少钱？适合{condition}的老人吗？"
+        reply: "亲，咱家【{keyword}】{benefit}！点击主页看详情。"
+      max_comments: 3            # 每条视频埋词数量
+
+  # 小红书配置
+  xiaohongshu:
+    # 基础设置
+    character_limit: 18          # 前10-18字格外关键，10-20字较为合适
+    character_limit_hard: 20       # 长文功能严格限制20字
+    attention_span: 5
+    content_type: "note"        # 内容类型：笔记
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "避坑词"
+          description: "提醒用户注意风险"
+          examples: ["避坑", "智商税", "千万别买", "必看"]
+
+        - name: "测评词"
+          description: "真实体验表达"
+          examples: ["实测", "亲测", "使用感受", "测评"]
+
+        - name: "攻略词"
+          description: "系统性指导"
+          examples: ["攻略", "指南", "教程", "干货"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "拒交智商税！{topic}必看这{n}点！"
+        - "避坑！{topic}最容易踩的{m}个坑"
+        - "实测一周，这{product}真的{result}"
+
+      # 避免使用的关键词
+      avoided_keywords:
+        - "贩卖焦虑"
+        - "同质化文案"
+        - "过度宣传"
+
+    # 内容规则
+    content_rules:
+      # 禁止的内容类型
+      forbidden_content:
+        - "贩卖焦虑"
+        - "同质化水军文案"
+        - "医疗建议（非医生身份）"
+
+      # 内容结构要求
+      required_structure:
+        - "封面大字报风格"
+        - "产品细节微距拍摄"
+        - "真实测试展示（泼水/分贝）"
+
+    # Hashtag 策略
+    hashtag_strategy:
+      enabled: true
+      max_count: 10              # 最多10个标签
+      mix_long_tail: true        # 混合大词和长尾词
+      template:
+        - "#{core_keyword}"
+        - "#{long_tail_keyword}"
+        - "#{user_role}"
+        - "#{value_proposition}"
+
+    # 审美要求
+    aesthetic_requirements:
+      style: "去病房化"
+      description: "温馨家居风格，融入家庭环境"
+      avoid:
+        - "冷冰冰的医疗环境"
+        - "医院风格图片"
+        - "过度工业感的展示"
+
+  # 微信配置
+  wechat:
+    # 基础设置
+    character_limit: 64
+    attention_span: 10
+    content_type: "article"
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "政策词"
+          description: "政府政策和福利"
+          examples: ["医保", "报销", "补贴", "长护险", "适老化改造"]
+
+        - name: "问题解决词"
+          description: "直接解决用户疑问"
+          examples: ["怎么申请", "能报销吗", "需要什么材料", "流程"]
+
+        - name: "时效词"
+          description: "强调时效性和权威性"
+          examples: ["2025年最新", "官方发布", "完整攻略"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "{year}年最新：{topic}{policy_type}全攻略"
+        - "{policy}申请：{topic}能报销吗？"
+        - "{benefit}补贴：{topic}可以申请多少钱？"
+
+      # 避免使用的关键词
+      avoided_keywords:
+        - "绝对化用语"
+        - "夸大宣传"
+        - "虚假承诺"
+
+    # 内容规则
+    content_rules:
+      # 禁止的内容类型
+      forbidden_content:
+        - "标题党"
+        - "虚假信息"
+        - "误导性内容"
+
+      # 搜一搜 SEO 策略
+      seo_strategy:
+        keyword_chain: true      # 关键词链
+        internal_links: true      # 内部链接
+        title_optimization: true  # 标题优化
+        structure:
+          - "标题包含搜索热词"
+          - "正文形成关键词链"
+          - "链接跳转到相关内容"
+
+    # 自动回复策略
+    auto_reply_strategy:
+      enabled: true
+      keywords:
+        "价格": ["price_list", "product_catalog"]
+        "选购": ["buying_guide", "comparison_chart"]
+        "视频": ["product_video", "operation_demo"]
+      response_style: "亲切专业"
+
+  # 知乎配置
+  zhihu:
+    # 基础设置
+    character_limit: 50
+    attention_span: 8
+    content_type: "article"
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "专业术语"
+          description: "行业专业词汇"
+          examples: ["临床应用", "康复周期", "人体工学", "护理指标"]
+
+        - name: "数据词"
+          description: "量化和数据表达"
+          examples: ["%", "小时", "次/天", "评分"]
+
+        - name: "经验词"
+          description: "真实经验分享"
+          examples: ["实际经验", "亲历", "案例", "实践"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "{topic}：从专业角度的{analysis}"
+        - "为什么说{statement}？基于{n}个案例的分析"
+        - "{topic}选购指南：{n}个核心要点"
+
+    # 内容规则
+    content_rules:
+      required_elements:
+        - "数据引用"
+        - "专业术语+通俗解释"
+        - "真实故事佐证"
+        - "深度分析"
+
+      writing_style:
+        name: "知乎体"
+        description: "知识分享，专业权威但不失亲切"
+        characteristics:
+          - "术语降维"
+          - "逻辑严密"
+          - "论证充分"
+
+  # 百家号配置
+  baijiahao:
+    # 基础设置
+    character_limit: 30
+    attention_span: 5
+    content_type: "article"
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "热点词"
+          description: "时事热点关联"
+          examples: ["养老", "银发经济", "老龄化"]
+
+        - name: "科普词"
+          description: "知识科普"
+          examples: ["科普", "知识", "指南", "教程"]
+
+        - name: "情感词"
+          description: "情感共鸣"
+          examples: ["孝心", "责任", "关爱", "温暖"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "{topic}：{emotion}不容忽视"
+        - "{topic}科普：{n}个你应该知道的"
+        - "从{case}看{topic}的重要性"
+
+    # 内容规则
+    content_rules:
+      forbidden_content:
+        - "标题党"
+        - "类目乱挂"
+        - "未经证实的医疗建议"
+
+      medical_content:
+        requires_certification: true  # 医疗健康类内容需相应资质
+
+  # 头条号配置
+  toutiao:
+    # 基础设置
+    character_limit: 30
+    attention_span: 3
+    content_type: "article"
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "热点词"
+          description: "关联热点话题"
+          examples: ["热点", "热议", "关注"]
+
+        - name: "实用词"
+          description: "强调实用性"
+          examples: ["实用", "干货", "攻略", "方法"]
+
+        - name: "对比词"
+          description: "对比分析"
+          examples: ["vs", "对比", "评测", "测评"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "{topic}：{statement}？真相是"
+        - "实测对比：{topic}A vs {topic}B"
+        - "{n}招搞定{problem}"
+
+    # 内容规则
+    content_rules:
+      forbidden_content:
+        - "标题党"
+        - "医疗健康类内容需相应资质"
+        - "低俗内容"
+
+      algorithm_favor:
+        - "完读率高"
+        - "互动率高"
+        - "转发率高"
+
+  # 视频号配置
+  video_account:
+    # 基础设置
+    character_limit: 20         # 标题建议10-20字，最多不超过30-55字
+    character_limit_fold: 55    # 超过55字会被折叠
+    description_limit_short: 1000  # 1分钟以内短视频文案（含标题、话题、艾特）
+    description_limit_long: 100    # 1分钟以上长视频文案（含标题、话题、艾特）
+    attention_span: 10
+    content_type: "video"
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "政策词"
+          description: "政府政策和福利"
+          examples: ["医保", "报销", "补贴", "长护险", "适老化改造"]
+
+        - name: "问题解决词"
+          description: "直接解决用户疑问"
+          examples: ["怎么申请", "能报销吗", "需要什么材料", "流程"]
+
+        - name: "时效词"
+          description: "强调时效性和权威性"
+          examples: ["2025年最新", "官方发布", "完整攻略", "权威解读"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "[year]年最新：[topic][policy_type]全攻略"
+        - "[policy]申请：[topic]能报销吗？"
+        - "[benefit]补贴：[topic]可以申请多少钱？"
+
+      # 避免使用的关键词
+      avoided_keywords:
+        - "最好"
+        - "第一"
+        - "唯一"
+        - "治愈"
+        - "根治"
+        - "100%有效"
+
+    # 内容规则
+    content_rules:
+      # 禁止的内容类型
+      forbidden_content:
+        - "夸大宣传"
+        - "虚假信息"
+        - "违反法律法规"
+
+      # 医疗内容要求
+      medical_content:
+        requires_certification: true  # 只有公立三甲医院或主治医师以上资格可发布医疗科普
+        device_definition: "生活辅具"  # 企业号发布护理床内容必须界定为"生活辅具"
+        ai_label_required: true       # AI生成内容需显著标识"由AI生成"
+
+  # Google B2B 独立站与外贸 SEO 配置
+  google_b2b:
+    # 基础设置
+    character_limit: 60          # Meta Title 建议 50-60 字符，确保在搜索结果中完全显示
+    attention_span: 15           # B2B 采购商决策链路长，有耐心阅读深度专业参数
+    content_type: "article"      # 内容类型：独立站博客 (Inbound Marketing) / 深度产品落地页
+
+    # 关键词策略
+    keyword_strategy:
+      preferred_types:
+        - name: "商业采购词 (Commercial & Transactional)"
+          description: "带有明确寻找代工、源头工厂和批量采购意图的词汇"
+          examples: ["manufacturer", "supplier", "wholesale", "factory direct", "OEM/ODM", "bulk price", "exporter"]
+
+        - name: "参数与资质词 (Specification & Trust)"
+          description: "海外工程师或专业采购寻找特定技术指标、材质和合规证明的词汇"
+          examples: ["specifications", "load capacity", "CE certified", "FDA approved", "wind resistance", "galvanized", "dimensions"]
+
+        - name: "跨境长尾问答 (B2B FAQ)"
+          description: "针对采购流程、定制化能力和交货期的长尾提问"
+          examples: ["MOQ", "lead time", "customization process", "how to import from China", "shipping terms"]
+
+      # 高转化关键词模板
+      high_cpa_templates:
+        - "Top [n] [Product] Manufacturers & Suppliers in China [Year]"
+        - "[Product] Wholesale: Specifications, Pricing, and Manufacturing Process"
+        - "How to Choose a Reliable [Product] Factory for Your Business"
+        - "Electric Nursing Bed vs Manual: A Complete Guide for Hospital Procurement"
+        - "Communication Tower Wind Resistance Specs: What Buyers Must Know"
+
+      # 避免使用的关键词
+      avoided_keywords:
+        - "cheap"             # 易吸引低质量询盘，损害源头工厂形象，建议替换为 "cost-effective" 或 "competitive price"
+        - "free shipping"     # B2B大宗货物通常走海运空运 (FOB/CIF)，极少免邮
+        - "夸张情绪化词汇"    # 避免 C 端常用的制造焦虑词汇，B2B 需要克制、客观的工程师思维表达
+
+    # 内容规则
+    content_rules:
+      # 禁止的内容类型
+      forbidden_content:
+        - "缺乏实质参数、材质厚度说明的空洞营销文案"
+        - "隐藏公司真实的源头工厂资质或生产线规模"
+
+      # 必须包含的信任元素 (Trust Signals - 提升询盘转化率的核心)
+      required_elements:
+        - "源头工厂实景与生产加工车间展示 (真实图片/视频)"
+        - "国际资质与测试报告展示 (如 CE, FDA, ISO, SGS 承重/抗风测试报告)"
+        - "质检流程 (QA/QC) 与标准的出口包装、集装箱装柜方案"
+        - "OEM/ODM 深度定制能力说明 (如图纸深化、开模能力)"
+        - "明确且醒目的 B2B 询盘入口 (WhatsApp 按钮, RFQ 询盘表单, 企业邮箱)"
+
+      # Google SEO 页面优化标准
+      seo_strategy:
+        on_page_seo: true
+        requirements:
+          - "H1 标签必须包含核心商业关键词 (如: Premium Hospital Bed Manufacturer)"
+          - "H2/H3 标签用于布局具体的规格参数词和长尾 FAQ"
+          - "产品详情页必须包含清晰、结构化的参数表格 (Parameter Table)"
+          - "所有产品图片必须包含描述具体型号和材质的 Alt 标签 (抢占 Google Image 搜索流量)"
+          - "做好内链建设 (Internal Linking)，将科普博客的流量精准导向产品询盘页"
+
+# 全局配置
+global_settings:
+  # 默认平台
+  default_platform: "all"
+  
+  # 默认输出格式
+  default_output_format: "json"
+
+  # 默认拓展方法
+  default_expansion_method: "all"
+
+  # 默认分类方式
+  default_category_type: "intent"
+
+  # 是否包含建议
+  default_include_suggestions: true
+
+  # 关键词密度建议
+  keyword_density:
+    title:
+      min: 1
+      max: 2
+    body:
+      min: 5
+      max: 10
+    tags:
+      min: 3
+      max: 5
+
+  # 内容合规检查
+  compliance_check:
+    check_forbidden_words: true
+    check_medical_claims: true
+    check_absolute_terms: true
